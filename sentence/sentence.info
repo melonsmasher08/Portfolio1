@@ -1,0 +1,13 @@
+NAME:  Marnel James Reyes                            CLASS:  CSC121-001
+ 
+ Lab:  Style Stabilizing Program                  	Level:   2 
+ Option: User wished length wrapping              	Level:	+1
+	 Words not split in two					Level:  +2
+	Hyphenation 						Level: 	+2
+							Total Level:  7
+	
+Description: 
+This program reads a sentence from the user and outputs the sentence 
+with spacing corrected and with the letters correct for capitalization.
+The sentence should start with an uppercase letter but should contain no 
+other uppercase letters.

@@ -1,0 +1,15 @@
+	NAME:  Marnel James Reyes                            CLASS:  CSC121-001
+ 
+ Lab:  Car Wash System                  Level:   4 
+ Option: No leading 0's              	Level: +1	
+						Total Level:  5
+	
+Description: 
+This is basically a carwash app. 
+If the user says yes, they choose a wash type 
+(Super, Premium, or Ultra) and are told the price. 
+If they agree to pay, the program gives them a random 
+7-digit wash code and a thank you message. If the 
+user says no or doesn’t want to pay, the program 
+politely ends or loops back to ask again.
+

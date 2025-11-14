@@ -1,0 +1,100 @@
+1.)How can you pass a prompt or error message 
+to a function as an argument?
+
+ANSWER: 
+They are passed as "const char*" parameters
+to the function allowing custom messages for 
+each call.
+
+
+2.)How do you pass a string to a function? 
+Will the strings need to be changed here? 
+What care do you need to take for these arguments, then?
+
+ANSWER:
+Strings are passed as const char*, 
+allowing them to be printed without modification or 
+deallocation of the original string.
+
+3.)How do you pass a list of values to a function? 
+(Warning! There could be two [related] answers!) 
+Will the elements need to be changed here? 
+What care do you need to take for these arguments, then?
+
+ANSWER:
+A list is passed as a const char* (c-string)
+The funstions doesn't change elements and only checks
+membership, so the caller must ensure string
+remains valid.
+
+4.)What other arguments does each function take? 
+Are they changed? 
+What special care should you take with them?
+
+ANSWER:
+Functions take bounds (min/max values) for validation, 
+these arguments are used for comparison and not modified, 
+so no special protection is needed.
+
+5.)What value is returned by your functions? 
+What type is it and what does it represent?
+
+ANSWER:
+double, long, char
+
+6.)What care does a caller of your functions have 
+to take with this return value? 
+(Can they immediately assume it is a valid entry?)
+
+ANSWER:
+Yes, the returned calue can be assumed to be valid
+as it has already passed validation loop.
+
+7.)How does the compiler distinguish which of your 
+functions is being used for a particular call? 
+(They ALLhave the same name, after all...)
+
+ANSWER:
+The compiler utilizes function overloading, 
+allowing it to select the appropriate function 
+based on varying parameter types and counts 
+in the argument list.
+
+8.)How do you protect your library from being circularly included?
+
+ANSWER:
+The header guards in the .h file
+prevent multiple inclusion.
+
+9.)What changes are needed in your main application 
+(the test application here)
+ to get it to work with the library? 
+ What about the compiling process?
+ 
+ ANSWER:
+When compiling, the header (#include "input_prot.h") 
+and linking the implementation must be included 
+in the main application.
+
+10.)How many files does your libraryconsist of? 
+What are they? Which one(s) do you #include?
+
+ANSWER:
+The library includes a header file (input_prot.h) 
+for prototypes and an implementation file 
+(e.g., input_prot.cpp), 
+with only the header included in user code. 
+Prompts and error messages are passed as const char* 
+arguments to display custom texts. Strings are printed 
+as const char* without modification, ensuring safety as 
+long as memory is valid. Lists of valid values are also 
+passed as const char* for checks, requiring the strings 
+to remain readable. Each function utilizes bounds or 
+numerical criteria for validation, returning a validated 
+user entry (double, long, or char) that the caller can trust.
+The compiler uses C++ overload resolution for function 
+selection based on argument types and numbers. 
+Include guards in the header prevent circular inclusion, 
+and main applications must link the implementation file for 
+successful compilation.
+

@@ -1,0 +1,67 @@
+SENTENCE STABILIZING PROGRAM TPQs
+
+1.) How can you read in an entire line of text at once? 
+Does this act — even sometimes — need any special precaution?
+
+ANSWER: By using getline to read an entire string at once.
+If you previously used cin >> you should clear the input buffer 
+with cin.ignore() before calling getline to avoid reading an empty line.
+
+2.) How do you let the line of text end with something other thana \n? 
+(Hint: Maybe it could involve a default argument or an overloaded 
+version of the function you found above...)
+
+ANSWER: In my program, I use the standard getline(cin, sentence) function, 
+which reads input until the user presses Enter (newline). 
+However, if I wanted to let the input end with a different character 
+like a period. I could use the third argument of getline, for 
+example getline(cin, sentence, '.'). This tells the function to stop 
+reading when it encounters that character instead of the newline. 
+
+3.) Once you've read in an entire 'line' of text, how can you clean up 
+the spacing (in case the user has a sticky space-bar or tab key, 
+for instance)?(Hint: You aren't actually erase'ing the extra spaces 
+per-se, but rather replace'ing lots (i.e. all pairs) of spaces 
+with a little space (i.e. a single space). 
+Seriously! See the referenced example!)
+
+ANSWER: The code collects each word by skipping spaces and only 
+adds a single space between words in the output, so multiple spaces 
+or tabs are reduced to just one space.
+
+OPTIONS SENTENCE STABILIZING TPQs
+
+1.) How can you output a \nevery nth character as you print 
+the string contents? (Hint: The position of the 5th, 10th, 
+15th, etc. characters are 4, 9, 14, etc. What is the relationship 
+between these positions and 5?) (Hint to the Hint: Think 'shift'
+or 'translate' (like a graph in algebra ...or a set of values 
+we've randomly generated) and 'divide'...er...well, not exactly 
+'divide'...but...um...like'divide'...)
+
+ANSWER: The code checks if adding a word would exceed the desired 
+line length. If so, it outputs a newline (\n) before printing the 
+word, ensuring lines do not exceed the set length.
+
+2.) If you've reached position iwhere a new-line is to be printed, 
+how do you detect that you are in the middle of a word? If you are, 
+how do you back up to the beginning of that word? 
+(Note: You can't just print along and insert new-lines 
+with the word-wrapping version you'll kind-of have to decide 
+what to print before you begin printing. Perhaps you should think 
+of it more as: "Does the next word get printed or will 
+my line end inside of it?")
+
+ANSWER: The code builds each word first, and only prints it if it 
+fits. If a word is too long for the current line, it splits the 
+word with a hyphen and continues it on the next line, so it never 
+breaks a word in the middle without handling it.
+
+3.) When hyphenating, how do you know that inserting a 
+hyphen is going to leave nothing of a word on the line? 
+(Hint: This is related to the last question...)
+
+ANSWER: The code checks the space left on the line before hyphenating. 
+If there’s not enough space for even one character before the 
+hyphen, it moves the whole word to the next line, avoiding leaving 
+nothing before the hyphen.
